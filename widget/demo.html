@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatbot Widget Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      padding: 60px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    
+    h1 {
+      font-size: 48px;
+      color: #333;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    .subtitle {
+      font-size: 20px;
+      color: #666;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+    
+    .feature {
+      padding: 30px;
+      background: #f8f9fa;
+      border-radius: 12px;
+      border-left: 4px solid #667eea;
+    }
+    
+    .feature h3 {
+      font-size: 24px;
+      color: #333;
+      margin-bottom: 12px;
+    }
+    
+    .feature p {
+      color: #666;
+      line-height: 1.6;
+    }
+    
+    .demo-section {
+      background: #f8f9fa;
+      padding: 40px;
+      border-radius: 12px;
+      margin-bottom: 60px;
+    }
+    
+    .demo-section h2 {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    
+    .code-block {
+      background: #282c34;
+      color: #abb2bf;
+      padding: 24px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 20px 0;
+    }
+    
+    .code-comment {
+      color: #5c6370;
+    }
+    
+    .code-tag {
+      color: #e06c75;
+    }
+    
+    .code-attr {
+      color: #d19a66;
+    }
+    
+    .code-string {
+      color: #98c379;
+    }
+    
+    .cta {
+      text-align: center;
+      padding: 40px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 12px;
+      color: white;
+    }
+    
+    .cta h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+    
+    .cta p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      opacity: 0.95;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 16px 40px;
+      background: white;
+      color: #667eea;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 18px;
+      transition: transform 0.2s;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        padding: 30px 20px;
+      }
+      
+      h1 {
+        font-size: 36px;
+      }
+      
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🤖 LLM Chatbot Widget</h1>
+    <p class="subtitle">Add AI-powered chat to any website in minutes</p>
+    
+    <div class="features">
+      <div class="feature">
+        <h3>🚀 Easy Integration</h3>
+        <p>Add a single script tag to your website and you're done. No complex setup required.</p>
+      </div>
+      
+      <div class="feature">
+        <h3>💬 Real-time Chat</h3>
+        <p>WebSocket support for instant responses and typing indicators.</p>
+      </div>
+      
+      <div class="feature">
+        <h3>🎨 Customizable</h3>
+        <p>Fully customizable theme to match your brand colors and style.</p>
+      </div>
+      
+      <div class="feature">
+        <h3>🧠 Smart AI</h3>
+        <p>Powered by GPT-4 and RAG technology for accurate, context-aware responses.</p>
+      </div>
+      
+      <div class="feature">
+        <h3>📊 Analytics</h3>
+        <p>Built-in analytics to track conversations and user engagement.</p>
+      </div>
+      
+      <div class="feature">
+        <h3>📱 Mobile Ready</h3>
+        <p>Fully responsive design that works perfectly on all devices.</p>
+      </div>
+    </div>
+    
+    <div class="demo-section">
+      <h2>Quick Start</h2>
+      <p>Add these two lines to your HTML file, just before the closing &lt;/body&gt; tag:</p>
+      
+      <div class="code-block">
+<span class="code-comment">&lt;!-- Configure the chatbot --&gt;</span>
+<span class="code-tag">&lt;script&gt;</span>
+  window.chatbotConfig = {
+    <span class="code-attr">apiKey</span>: <span class="code-string">'your-api-key-here'</span>,
+    <span class="code-attr">apiUrl</span>: <span class="code-string">'https://api.yourdomain.com'</span>,
+    <span class="code-attr">theme</span>: {
+      <span class="code-attr">primaryColor</span>: <span class="code-string">'#007bff'</span>,
+      <span class="code-attr">position</span>: <span class="code-string">'bottom-right'</span>
+    },
+    <span class="code-attr">ui</span>: {
+      <span class="code-attr">title</span>: <span class="code-string">'Chat with us'</span>,
+      <span class="code-attr">welcomeMessage</span>: <span class="code-string">'Hello! How can I help you?'</span>
+    }
+  };
+<span class="code-tag">&lt;/script&gt;</span>
+
+<span class="code-comment">&lt;!-- Load the chatbot widget --&gt;</span>
+<span class="code-tag">&lt;script</span> <span class="code-attr">src</span>=<span class="code-string">"https://cdn.yourdomain.com/chatbot-widget.min.js"</span><span class="code-tag">&gt;&lt;/script&gt;</span>
+      </div>
+    </div>
+    
+    <div class="demo-section">
+      <h2>Configuration Options</h2>
+      
+      <h3 style="margin-top: 20px;">Theme Options:</h3>
+      <div class="code-block">
+theme: {
+  <span class="code-attr">primaryColor</span>: <span class="code-string">'#007bff'</span>,        <span class="code-comment">// Main color</span>
+  <span class="code-attr">secondaryColor</span>: <span class="code-string">'#6c757d'</span>,      <span class="code-comment">// Secondary color</span>
+  <span class="code-attr">backgroundColor</span>: <span class="code-string">'#ffffff'</span>,     <span class="code-comment">// Background</span>
+  <span class="code-attr">textColor</span>: <span class="code-string">'#333333'</span>,           <span class="code-comment">// Text color</span>
+  <span class="code-attr">position</span>: <span class="code-string">'bottom-right'</span>,      <span class="code-comment">// 'bottom-right' or 'bottom-left'</span>
+  <span class="code-attr">borderRadius</span>: <span class="code-string">'12px'</span>,          <span class="code-comment">// Corner radius</span>
+  <span class="code-attr">fontFamily</span>: <span class="code-string">'Arial, sans-serif'</span> <span class="code-comment">// Font</span>
+}
+      </div>
+      
+      <h3 style="margin-top: 20px;">UI Options:</h3>
+      <div class="code-block">
+ui: {
+  <span class="code-attr">title</span>: <span class="code-string">'Chat with us'</span>,
+  <span class="code-attr">subtitle</span>: <span class="code-string">'We typically reply instantly'</span>,
+  <span class="code-attr">placeholder</span>: <span class="code-string">'Type your message...'</span>,
+  <span class="code-attr">welcomeMessage</span>: <span class="code-string">'Hello! How can I help you today?'</span>
+}
+      </div>
+      
+      <h3 style="margin-top: 20px;">Behavior Options:</h3>
+      <div class="code-block">
+behavior: {
+  <span class="code-attr">autoOpen</span>: false,        <span class="code-comment">// Open automatically on page load</span>
+  <span class="code-attr">showOnLoad</span>: true,       <span class="code-comment">// Show widget button on load</span>
+  <span class="code-attr">persistSession</span>: true,   <span class="code-comment">// Remember conversation across pages</span>
+  <span class="code-attr">enableSounds</span>: false     <span class="code-comment">// Play notification sounds</span>
+}
+      </div>
+    </div>
+    
+    <div class="cta">
+      <h2>Try it now!</h2>
+      <p>Click the chat button in the bottom-right corner to see the widget in action</p>
+      <a href="#" class="btn" onclick="window.chatbot && window.chatbot.open(); return false;">Open Chat</a>
+    </div>
+  </div>
+  
+  <!-- Chatbot Widget Configuration -->
+  <script>
+    window.chatbotConfig = {
+      apiKey: 'demo-api-key',
+      apiUrl: 'http://localhost:3000',
+      theme: {
+        primaryColor: '#667eea',
+        position: 'bottom-right'
+      },
+      ui: {
+        title: 'Demo Chatbot',
+        subtitle: 'Ask me anything!',
+        welcomeMessage: 'Hello! This is a demo chatbot. How can I help you today?'
+      },
+      behavior: {
+        autoOpen: false,
+        persistSession: true
+      }
+    };
+  </script>
+  
+  <!-- Load Chatbot Widget -->
+  <script src="chatbot-widget.js"></script>
+</body>
+</html>
